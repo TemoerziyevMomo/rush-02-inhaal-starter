@@ -1,5 +1,7 @@
 # Rush 2 (inhaal): Boekenhoek
 
+**GitHub:** https://github.com/TemoerziyevMomo/rush-02-inhaal-starter
+
 Een leesclub wil leden hun reviews van boeken laten delen op een one-page minisite. Je krijgt enkel een screenshot van het desktopontwerp. De rest is aan jou.
 
 ![Desktopontwerp](design/desktop.png)
