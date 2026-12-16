@@ -35,11 +35,11 @@ const shortDate = computed(() => formatShortDate(props.review.date))
 .review-card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--review-card-gap);
   min-width: 0;
-  padding: var(--space-5);
+  padding: var(--review-card-padding-block) var(--review-card-padding-inline);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   background-color: var(--color-card);
   box-shadow: var(--shadow-card);
 }
@@ -88,7 +88,7 @@ const shortDate = computed(() => formatShortDate(props.review.date))
 
 .review-card__title {
   margin: 0;
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-card-title);
   font-weight: var(--font-weight-bold);
   overflow-wrap: anywhere;
 }
@@ -98,14 +98,15 @@ const shortDate = computed(() => formatShortDate(props.review.date))
   border-radius: var(--radius-pill);
   background-color: var(--color-light-teal);
   color: var(--color-primary);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-genre);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
 }
 
 .review-card__text {
   color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-card-text);
+  line-height: var(--line-height-base);
   overflow-wrap: anywhere;
 }
 </style>

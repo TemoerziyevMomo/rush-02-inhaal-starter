@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
-import booksIllustration from '../assets/boeken.svg'
 import { formatAverage } from '../utils/format.js'
+import BooksIllustration from './BooksIllustration.vue'
 
 const props = defineProps({
   reviewCount: { type: Number, required: true },
@@ -42,7 +42,7 @@ const formattedAverage = computed(() => formatAverage(props.averageRating))
         </dl>
       </div>
       <div class="hero__media">
-        <img class="hero__image" :src="booksIllustration" alt="" width="520" height="440" />
+        <BooksIllustration class="hero__image" />
       </div>
     </div>
   </section>
@@ -66,16 +66,16 @@ const formattedAverage = computed(() => formatAverage(props.averageRating))
 
 .hero__eyebrow {
   color: var(--color-eyebrow);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-eyebrow);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-eyebrow);
   text-transform: uppercase;
 }
 
 .hero__title {
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-h1);
   font-weight: var(--font-weight-bold);
-  line-height: var(--line-height-tight);
+  line-height: var(--line-height-h1);
   letter-spacing: var(--letter-spacing-tight);
   overflow-wrap: anywhere;
 }
@@ -83,12 +83,12 @@ const formattedAverage = computed(() => formatAverage(props.averageRating))
 .hero__text {
   max-width: var(--measure);
   color: var(--color-text-muted);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-lead);
 }
 
 .hero__actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: var(--space-3);
 }
 
@@ -96,10 +96,12 @@ const formattedAverage = computed(() => formatAverage(props.averageRating))
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
   padding: var(--space-3) var(--space-5);
   border: var(--border-width) solid var(--color-primary);
   border-radius: var(--radius-pill);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
   text-align: center;
   text-decoration: none;
 }
@@ -139,7 +141,7 @@ const formattedAverage = computed(() => formatAverage(props.averageRating))
 .hero__stat-value {
   margin: 0;
   color: var(--color-primary);
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-stat);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
 }
@@ -151,11 +153,23 @@ const formattedAverage = computed(() => formatAverage(props.averageRating))
 
 .hero__media {
   min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-illustration);
 }
 
 .hero__image {
   width: 100%;
-  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 48rem) {
+  .hero__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .hero__button {
+    width: auto;
+  }
 }
 
 @media (min-width: 64rem) {

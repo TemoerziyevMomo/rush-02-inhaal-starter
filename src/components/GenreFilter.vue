@@ -34,13 +34,20 @@ const selectGenre = function (value) {
 </template>
 
 <style scoped>
+/* Mobiel: één rij die horizontaal scrollt. */
 .genre-filter {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: var(--space-2);
+  overflow-x: auto;
+  /* Ruimte zodat de focusrand niet wordt afgeknipt door de scrollcontainer. */
+  margin: calc(-1 * (var(--focus-width) + var(--focus-offset)));
+  padding: calc(var(--focus-width) + var(--focus-offset));
+  scrollbar-width: none;
 }
 
 .genre-filter__chip {
+  flex-shrink: 0;
   padding: var(--space-2) var(--space-4);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);
@@ -59,5 +66,12 @@ const selectGenre = function (value) {
   border-color: var(--color-primary);
   background-color: var(--color-primary);
   color: var(--color-on-primary);
+}
+
+@media (min-width: 48rem) {
+  .genre-filter {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 </style>

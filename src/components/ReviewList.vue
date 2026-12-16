@@ -79,7 +79,12 @@ watch([genre, sort], function () {
       <div class="review-list__sort">
         <label class="review-list__sort-label" for="review-sort">Sorteren:</label>
         <select id="review-sort" v-model="sort" class="review-list__select">
-          <option v-for="option in sortOptions" :key="option.value" :value="option.value">
+          <option
+            v-for="option in sortOptions"
+            :key="option.value"
+            class="review-list__option"
+            :value="option.value"
+          >
             {{ option.label }}
           </option>
         </select>
@@ -125,9 +130,11 @@ watch([genre, sort], function () {
   font-weight: var(--font-weight-bold);
 }
 
+/* Mobiel: sorteren op een eigen rij, volle breedte. */
 .review-list__sort {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  flex-basis: 100%;
   align-items: center;
   max-width: 100%;
   border: var(--border-width) solid var(--color-border);
@@ -137,7 +144,7 @@ watch([genre, sort], function () {
 
 .review-list__sort:focus-within {
   outline: var(--focus-width) solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: var(--focus-offset);
 }
 
 .review-list__sort-label {
@@ -147,18 +154,31 @@ watch([genre, sort], function () {
 }
 
 .review-list__select {
+  flex: 1;
   min-width: 0;
   padding: var(--space-2) calc(var(--space-4) + var(--icon-size-sm) + var(--space-2)) var(--space-2) var(--space-1);
   border: 0;
   background: transparent;
   color: var(--color-text);
   font-size: var(--font-size-sm);
+  color-scheme: var(--color-scheme);
   appearance: none;
   cursor: pointer;
 }
 
 .review-list__select:focus-visible {
   outline: none;
+}
+
+/* Chrome op Windows tekent de lijst met de achtergrond van de select (hier transparant = wit);
+   daarom krijgen de opties altijd een eigen achtergrond en tekstkleur. */
+.review-list__option {
+  background-color: var(--color-card);
+  color: var(--color-text);
+}
+
+.review-list__option:checked {
+  background-color: var(--color-light-teal);
 }
 
 .review-list__select-icon {
@@ -176,7 +196,7 @@ watch([genre, sort], function () {
 
 .review-list__grid {
   display: grid;
-  gap: var(--space-4);
+  gap: var(--review-grid-row-gap) var(--review-grid-column-gap);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -200,13 +220,14 @@ watch([genre, sort], function () {
 }
 
 .review-list__more {
-  align-self: center;
+  width: 100%;
   padding: var(--space-3) var(--space-6);
   border: var(--border-width) solid var(--color-text);
   border-radius: var(--radius-pill);
   background-color: transparent;
   color: var(--color-text);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
 }
 
@@ -215,8 +236,17 @@ watch([genre, sort], function () {
 }
 
 @media (min-width: 48rem) {
+  .review-list__sort {
+    flex-basis: auto;
+  }
+
   .review-list__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .review-list__more {
+    align-self: center;
+    width: auto;
   }
 }
 </style>

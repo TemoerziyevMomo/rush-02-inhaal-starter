@@ -52,17 +52,17 @@ import InfoCard from './InfoCard.vue'
 
 .info-section__eyebrow {
   color: var(--color-eyebrow);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-eyebrow);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-eyebrow);
   text-transform: uppercase;
 }
 
 .info-section__title {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-h2);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-tight);
+  letter-spacing: var(--letter-spacing-h2);
 }
 
 .info-section__grid {

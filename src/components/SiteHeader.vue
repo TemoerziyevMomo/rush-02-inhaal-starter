@@ -44,7 +44,7 @@ const handleEscape = function () {
         type="button"
         class="site-header__menu-button"
         :aria-expanded="isMenuOpen ? 'true' : 'false'"
-        aria-controls="site-navigation"
+        aria-controls="site-navigation site-header-cta"
         :aria-label="isMenuOpen ? 'Menu sluiten' : 'Menu openen'"
         @click="toggleMenu"
       >
@@ -63,12 +63,21 @@ const handleEscape = function () {
             <a class="site-header__link" :href="link.href" @click="closeMenu">{{ link.label }}</a>
           </li>
         </ul>
-        <a class="site-header__cta" href="#review-form" @click="closeMenu">Word lid</a>
       </nav>
 
       <div class="site-header__toggle">
         <ThemeToggle />
       </div>
+
+      <a
+        id="site-header-cta"
+        class="site-header__cta"
+        :class="{ 'site-header__cta--open': isMenuOpen }"
+        href="#review-form"
+        @click="closeMenu"
+      >
+        Word lid
+      </a>
     </div>
   </header>
 </template>
@@ -137,7 +146,9 @@ const handleEscape = function () {
   height: var(--icon-size-md);
 }
 
+/* Mobiel: toggle naast de hamburger. */
 .site-header__toggle {
+  display: flex;
   order: 2;
 }
 
@@ -147,7 +158,7 @@ const handleEscape = function () {
   flex-basis: 100%;
   flex-direction: column;
   gap: var(--space-3);
-  padding-block: var(--space-3);
+  padding-top: var(--space-3);
 }
 
 .site-header__nav--open {
@@ -168,6 +179,7 @@ const handleEscape = function () {
   padding: var(--space-2) var(--space-1);
   border-radius: var(--radius-sm);
   color: var(--color-text);
+  font-size: var(--font-size-nav);
   font-weight: var(--font-weight-medium);
   text-decoration: none;
 }
@@ -176,27 +188,35 @@ const handleEscape = function () {
   color: var(--color-primary);
 }
 
+/* Mobiel: "Word lid" staat onderaan het openklapmenu. */
 .site-header__cta {
-  display: inline-flex;
-  align-self: flex-start;
+  display: none;
+  order: 4;
   align-items: center;
+  margin-bottom: var(--space-3);
   justify-content: center;
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-pill);
   background-color: var(--color-primary);
   color: var(--color-on-primary);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
+}
+
+.site-header__cta--open {
+  display: inline-flex;
 }
 
 .site-header__cta:hover {
   background-color: var(--color-primary-hover);
 }
 
+/* Desktop: logo, links (gecentreerd), toggle en "Word lid" met 12px ertussen. */
 @media (min-width: 48rem) {
   .site-header__inner {
     flex-wrap: nowrap;
-    gap: var(--space-5);
+    gap: var(--space-3);
   }
 
   .site-header__logo {
@@ -215,7 +235,7 @@ const handleEscape = function () {
     justify-content: space-between;
     order: 0;
     flex-basis: auto;
-    padding-block: 0;
+    padding: 0 var(--space-5);
   }
 
   .site-header__list {
@@ -226,6 +246,12 @@ const handleEscape = function () {
 
   .site-header__toggle {
     order: 0;
+  }
+
+  .site-header__cta {
+    display: inline-flex;
+    order: 0;
+    margin-bottom: 0;
   }
 }
 </style>

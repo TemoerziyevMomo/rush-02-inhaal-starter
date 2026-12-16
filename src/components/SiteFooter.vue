@@ -46,5 +46,9 @@
     align-items: center;
     justify-content: space-between;
   }
+
+  .site-footer__copyright {
+    text-align: right;
+  }
 }
 </style>

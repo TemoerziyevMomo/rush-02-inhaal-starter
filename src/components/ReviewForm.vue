@@ -164,8 +164,15 @@ const handleSubmit = async function () {
             :aria-describedby="visibleErrors.book ? 'book-error' : undefined"
             @blur="handleBlur('book')"
           >
-            <option value="" disabled>Kies een boek</option>
-            <option v-for="book in books" :key="book" :value="book">{{ book }}</option>
+            <option class="review-form__option" value="" disabled>Kies een boek</option>
+            <option
+              v-for="book in books"
+              :key="book"
+              class="review-form__option"
+              :value="book"
+            >
+              {{ book }}
+            </option>
           </select>
           <ChevronDown class="review-form__select-icon" aria-hidden="true" />
         </div>
@@ -192,12 +199,13 @@ const handleSubmit = async function () {
               :id="`review-rating-${option}`"
               ref="ratingInputs"
               v-model="form.rating"
-              class="review-form__radio-input"
+              class="review-form__radio-input visually-hidden"
               type="radio"
               name="rating"
               :value="option"
               :aria-invalid="visibleErrors.rating ? 'true' : 'false'"
             />
+            <span class="review-form__radio-dot" aria-hidden="true"></span>
             <span class="review-form__radio-label">{{ option }}</span>
           </label>
         </div>
@@ -251,23 +259,23 @@ const handleSubmit = async function () {
   flex-direction: column;
   gap: var(--space-4);
   min-width: 0;
-  padding: var(--space-5);
+  padding: var(--form-padding);
   border: var(--border-width) solid var(--color-border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-form);
   background-color: var(--color-card);
   box-shadow: var(--shadow-card);
   scroll-margin-top: var(--space-4);
 }
 
 .review-form__title {
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-form-title);
   font-weight: var(--font-weight-bold);
 }
 
 .review-form__form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--form-field-gap);
 }
 
 .review-form__field {
@@ -285,22 +293,23 @@ const handleSubmit = async function () {
 
 .review-form__label {
   padding: 0;
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-label);
+  font-weight: var(--font-weight-semibold);
 }
 
 .review-form__control {
   width: 100%;
-  padding: var(--space-3) var(--space-4);
+  height: var(--input-height);
+  padding: 0 var(--space-4);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-sm);
   background-color: var(--color-card);
   color: var(--color-text);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-input);
 }
 
 .review-form__control::placeholder {
-  color: var(--color-text-muted);
+  color: var(--color-placeholder);
 }
 
 .review-form__control:focus-visible {
@@ -309,12 +318,24 @@ const handleSubmit = async function () {
 
 .review-form__control--select {
   padding-right: calc(var(--space-4) + var(--icon-size-sm) + var(--space-2));
+  color-scheme: var(--color-scheme);
   appearance: none;
   cursor: pointer;
 }
 
+.review-form__option {
+  background-color: var(--color-card);
+  color: var(--color-text);
+}
+
+.review-form__option:checked {
+  background-color: var(--color-light-teal);
+}
+
 .review-form__control--textarea {
-  min-height: var(--textarea-min-height);
+  height: var(--textarea-height);
+  min-height: var(--input-height);
+  padding-block: var(--space-3);
   resize: vertical;
 }
 
@@ -332,34 +353,63 @@ const handleSubmit = async function () {
   pointer-events: none;
 }
 
+/* Beoordeling: ronde bolletjes met het cijfer ernaast.
+   De echte radio blijft (visueel verborgen) voor toetsenbord en screenreader. */
 .review-form__radios {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: var(--space-2) var(--radio-option-gap);
 }
 
 .review-form__radio {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--radio-label-gap);
   cursor: pointer;
 }
 
-.review-form__radio-input {
-  width: var(--icon-size-md);
-  height: var(--icon-size-md);
-  margin: 0;
-  accent-color: var(--color-primary);
-  cursor: pointer;
+.review-form__radio-dot {
+  flex-shrink: 0;
+  width: var(--radio-size);
+  height: var(--radio-size);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-card);
+}
+
+.review-form__radio-label {
+  color: var(--color-text);
+  font-size: var(--font-size-input);
+}
+
+.review-form__radio:hover .review-form__radio-dot {
+  border-color: var(--color-primary);
+}
+
+.review-form__radio-input:checked + .review-form__radio-dot {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+}
+
+.review-form__radio-input:focus-visible + .review-form__radio-dot {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: var(--focus-offset);
 }
 
 .review-form__field--invalid .review-form__control {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.review-form__field--invalid .review-form__radio-dot {
   border-color: var(--color-error);
 }
 
 .review-form__error {
   color: var(--color-error);
-  font-size: var(--font-size-sm);
+  font-size: var(--font-size-error);
+  font-weight: var(--font-weight-medium);
 }
 
 .review-form__meta {
@@ -378,12 +428,14 @@ const handleSubmit = async function () {
 
 .review-form__submit {
   width: 100%;
-  padding: var(--space-3) var(--space-5);
+  height: var(--button-height-lg);
+  padding: 0 var(--space-5);
   border: 0;
   border-radius: var(--radius-pill);
   background-color: var(--color-primary);
   color: var(--color-on-primary);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
 }
 

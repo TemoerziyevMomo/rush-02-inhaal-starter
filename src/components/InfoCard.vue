@@ -17,12 +17,15 @@ defineProps({
 </template>
 
 <style scoped>
+/* Mobiel: compact, icoon links naast titel en tekst. */
 .info-card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  column-gap: var(--info-card-gap);
+  row-gap: var(--space-1);
   min-width: 0;
-  padding: var(--space-5);
+  padding: var(--info-card-padding);
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   background-color: var(--color-card);
@@ -32,11 +35,11 @@ defineProps({
 
 .info-card__icon {
   display: inline-flex;
+  grid-row: span 2;
   align-items: center;
   justify-content: center;
   width: var(--icon-circle-size);
   height: var(--icon-circle-size);
-  margin-bottom: var(--space-2);
   border-radius: var(--radius-pill);
   background-color: var(--color-light-teal);
   color: var(--color-primary);
@@ -48,12 +51,27 @@ defineProps({
 }
 
 .info-card__title {
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-info-title);
   font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
 }
 
 .info-card__text {
   color: var(--color-text-muted);
+  font-size: var(--font-size-info-text);
+  line-height: var(--line-height-info-text);
   overflow-wrap: anywhere;
+}
+
+/* Vanaf 48rem: icoon boven titel en tekst. */
+@media (min-width: 48rem) {
+  .info-card {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--info-card-gap);
+  }
+
+  .info-card__icon {
+    grid-row: auto;
+  }
 }
 </style>

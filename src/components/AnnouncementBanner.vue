@@ -39,8 +39,9 @@ const handleClose = function () {
   justify-content: space-between;
   gap: var(--space-4);
   max-width: var(--container-max);
+  min-height: var(--banner-height);
   margin-inline: auto;
-  padding: var(--space-2) var(--container-padding);
+  padding: var(--space-1) var(--container-padding);
 }
 
 .announcement-banner__text {
@@ -54,8 +55,8 @@ const handleClose = function () {
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: var(--control-size);
-  height: var(--control-size);
+  width: var(--banner-close-size);
+  height: var(--banner-close-size);
   padding: 0;
   border: 0;
   border-radius: var(--radius-pill);

@@ -24,8 +24,8 @@ const { isDark, toggleTheme } = useTheme()
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: var(--control-size);
-  height: var(--control-size);
+  width: var(--theme-toggle-size);
+  height: var(--theme-toggle-size);
   padding: 0;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-pill);

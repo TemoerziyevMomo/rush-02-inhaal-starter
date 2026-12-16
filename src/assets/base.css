@@ -17,7 +17,7 @@ html {
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: var(--page-min-width);
   background-color: var(--color-background);
   color: var(--color-text);
   font-family: var(--font-family);
@@ -53,7 +53,7 @@ textarea {
 
 :focus-visible {
   outline: var(--focus-width) solid var(--color-focus);
-  outline-offset: 2px;
+  outline-offset: var(--focus-offset);
 }
 
 .visually-hidden {

@@ -122,21 +122,22 @@ const addReview = function (payload) {
 
 .app__eyebrow {
   color: var(--color-eyebrow);
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-eyebrow);
   font-weight: var(--font-weight-bold);
   letter-spacing: var(--letter-spacing-eyebrow);
   text-transform: uppercase;
 }
 
 .app__title {
-  font-size: var(--font-size-2xl);
+  font-size: var(--font-size-h2);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-tight);
+  letter-spacing: var(--letter-spacing-h2);
 }
 
 .app__lead {
   color: var(--color-text-muted);
+  font-size: var(--font-size-lead);
 }
 
 .app__reviews-layout {
@@ -146,7 +147,7 @@ const addReview = function (payload) {
 
 @media (min-width: 64rem) {
   .app__reviews-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-columns: var(--form-width) minmax(0, 1fr);
     align-items: start;
   }
 }
