@@ -2,7 +2,7 @@
 import { computed, nextTick, reactive, ref } from 'vue'
 import { ChevronDown } from 'lucide-vue-next'
 
-defineProps({
+const props = defineProps({
   books: { type: Array, required: true },
 })
 
@@ -39,7 +39,8 @@ const errors = computed(() => {
     result.name = 'Je naam moet tussen 2 en 50 tekens lang zijn.'
   }
 
-  if (form.book === '') {
+  // Ook een waarde die niet in de lijst staat (bv. gemanipuleerd via DevTools) is ongeldig.
+  if (!props.books.includes(form.book)) {
     result.book = 'Kies een boek.'
   }
 

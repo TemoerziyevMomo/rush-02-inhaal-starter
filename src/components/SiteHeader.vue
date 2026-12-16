@@ -52,6 +52,13 @@ const handleEscape = function () {
         <Menu v-else class="site-header__menu-icon" aria-hidden="true" />
       </button>
 
+      <!-- Twee plekken voor de toggle zodat de tabvolgorde de visuele volgorde volgt:
+           mobiel naast de menuknop (vóór het menu), desktop tussen links en "Word lid".
+           De verborgen variant staat op display: none en is dus niet focusbaar. -->
+      <div class="site-header__toggle site-header__toggle--mobile">
+        <ThemeToggle />
+      </div>
+
       <nav
         id="site-navigation"
         class="site-header__nav"
@@ -65,7 +72,7 @@ const handleEscape = function () {
         </ul>
       </nav>
 
-      <div class="site-header__toggle">
+      <div class="site-header__toggle site-header__toggle--desktop">
         <ThemeToggle />
       </div>
 
@@ -128,7 +135,6 @@ const handleEscape = function () {
 
 .site-header__menu-button {
   display: inline-flex;
-  order: 1;
   align-items: center;
   justify-content: center;
   width: var(--control-size);
@@ -146,15 +152,17 @@ const handleEscape = function () {
   height: var(--icon-size-md);
 }
 
-/* Mobiel: toggle naast de hamburger. */
+/* Mobiel: toggle naast de hamburger; de desktopplek is verborgen (niet focusbaar). */
 .site-header__toggle {
   display: flex;
-  order: 2;
+}
+
+.site-header__toggle--desktop {
+  display: none;
 }
 
 .site-header__nav {
   display: none;
-  order: 3;
   flex-basis: 100%;
   flex-direction: column;
   gap: var(--space-3);
@@ -191,7 +199,6 @@ const handleEscape = function () {
 /* Mobiel: "Word lid" staat onderaan het openklapmenu. */
 .site-header__cta {
   display: none;
-  order: 4;
   align-items: center;
   margin-bottom: var(--space-3);
   justify-content: center;
@@ -202,6 +209,8 @@ const handleEscape = function () {
   font-size: var(--font-size-button);
   font-weight: var(--font-weight-semibold);
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .site-header__cta--open {
@@ -233,7 +242,6 @@ const handleEscape = function () {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    order: 0;
     flex-basis: auto;
     padding: 0 var(--space-5);
   }
@@ -244,13 +252,16 @@ const handleEscape = function () {
     margin-inline: auto;
   }
 
-  .site-header__toggle {
-    order: 0;
+  .site-header__toggle--mobile {
+    display: none;
+  }
+
+  .site-header__toggle--desktop {
+    display: flex;
   }
 
   .site-header__cta {
     display: inline-flex;
-    order: 0;
     margin-bottom: 0;
   }
 }

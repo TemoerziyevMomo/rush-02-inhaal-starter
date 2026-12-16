@@ -1,10 +1,10 @@
-# Spec Delta
+# site-header Specification
 
 ## Purpose
 
 Geeft de bezoeker vanuit de header toegang tot de belangrijkste secties, het formulier en de themakeuze, op desktop en op mobiel.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Logo
 De header MUST links het logo tonen: een rond accentkleurig icoon met een open boek (Lucide) en de tekst "Boekenhoek". Het logo MUST naar de bovenkant van de pagina linken.
@@ -32,7 +32,11 @@ De header MUST rechts een primaire knop "Word lid" tonen die naar het formulier 
 - **THEN** scrollt de pagina naar het formulier "Schrijf een review"
 
 ### Requirement: Dark mode toggle
-De header MUST een knop bevatten om tussen licht en donker thema te wisselen. De knop MUST een toegankelijke naam hebben en zijn staat doorgeven met `aria-pressed`, en een icoon tonen dat bij het thema past (Lucide Moon/Sun).
+De header MUST een knop bevatten om tussen licht en donker thema te wisselen. De knop MUST een toegankelijke naam hebben en zijn staat doorgeven met `aria-pressed`, en een icoon tonen dat bij het thema past (Lucide Moon in het lichte thema, Sun in het donkere). Op desktop staat de toggle links van "Word lid"; op mobiel staat hij naast de menuknop.
+
+#### Scenario: Plaats van de toggle op desktop
+- **WHEN** de viewport breder is dan het mobiele breakpoint
+- **THEN** staat de toggle rechts van de navigatielinks en direct links van "Word lid"
 
 #### Scenario: Thema wisselen
 - **WHEN** de bezoeker in het lichte thema op de toggle klikt
