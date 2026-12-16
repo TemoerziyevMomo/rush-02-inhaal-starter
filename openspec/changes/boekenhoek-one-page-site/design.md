@@ -2,7 +2,7 @@
 
 ## Context
 
-De starter heeft een lege `src/App.vue`, `src/main.js` zonder globale CSS, een lege `src/components/`, `src/assets/boeken.svg` (hero-illustratie) en `src/assets/reviews.json` (12 reviews, 5 genres, 12 unieke boeken, datums 2026-11-02 t/m 2026-11-28). `index.html` heeft al `lang="nl"` en laadt DM Sans (400/500/700) via Google Fonts. `@lucide/vue` is geïnstalleerd. Er is geen router en geen store-library, en er komen er geen bij (AGENTS.md: geen extra libraries zonder te vragen). AGENTS.md legt ook codeconventies op (zie "Codeconventies" hieronder). Zie proposal.md voor het waarom en de specs voor het gedrag.
+De starter heeft een lege `src/App.vue`, `src/main.js` zonder globale CSS, een lege `src/components/`, `src/assets/boeken.svg` (hero-illustratie) en `src/assets/reviews.json` (12 reviews, 5 genres, 12 unieke boeken, datums 2026-11-02 t/m 2026-11-28). `index.html` heeft al `lang="nl"` en laadt DM Sans (400/500/700) via Google Fonts. `lucide-vue-next` is geïnstalleerd (vervangt `@lucide/vue`, volgens de rubric van de opdracht). Er is geen router en geen store-library, en er komen er geen bij (AGENTS.md: geen extra libraries zonder te vragen). AGENTS.md legt ook codeconventies op (zie "Codeconventies" hieronder). Zie proposal.md voor het waarom en de specs voor het gedrag.
 
 ## Goals / Non-Goals
 
@@ -84,12 +84,12 @@ Eigen validatie, geen library. `ReviewForm` houdt `form` (reactive), `touched` p
 Mobile-first met twee breakpoints (CSS-variabelen werken niet in media queries, dus als vaste waarden gedocumenteerd): `48rem` (768px: hamburgermenu ↔ volledige nav, infokaarten naast elkaar, footer naast elkaar) en `64rem` (1024px: hero twee kolommen, formulier naast lijst, kaarten in twee kolommen). Container max 1200px met `padding-inline` van min. 1rem. Lange woorden (`overflow-wrap: anywhere`) in kaarten om overflow op 320px te voorkomen.
 
 ### Iconen
-Uit `@lucide/vue`: `BookOpen` (logo, Maandboek), `Calendar` (Leesavond), `Repeat` (Boekenruil), `X` (banner, menu dicht), `Menu`, `Sun`, `Moon`, `Star` (gevuld met `fill="currentColor"` voor gevulde sterren), `ChevronDown` (select). Alle decoratief met `aria-hidden="true"`.
+Uit `lucide-vue-next`: `BookOpen` (logo, Maandboek), `Calendar` (Leesavond), `Repeat` (Boekenruil), `X` (banner, menu dicht), `Menu`, `Sun`, `Moon`, `Star` (gevuld met `fill="currentColor"` voor gevulde sterren), `ChevronDown` (select). Alle decoratief met `aria-hidden="true"`.
 
 ## Risks / Trade-offs
 
 - [Ontwerp en data spreken elkaar tegen (4,1 vs 3,9; datums en volgorde)] → Specs leggen vast dat de data leidend is; scenario's gebruiken de echte waarden.
-- [Engelse teller "Showing 12 of 12 reviews" in het ontwerp] → Vervangen door "X van Y reviews" (site is Nederlands, op vraag van de gebruiker).
+- [Engelse teller "Showing 12 of 12 reviews" in het ontwerp] → Overgenomen als "Showing X of Y reviews", precies zoals in het ontwerp (rubric van de opdracht). Dit is de enige Engelse tekst op de verder Nederlandse site.
 - [Ontwerp toont beoordeling 4 geselecteerd] → Geïnterpreteerd als voorbeeldstaat; het veld is verplicht en start leeg.
 - [Lege staat is met de startdata niet bereikbaar, omdat genres uit de reviews zelf komen] → Toch gebouwd; handmatig testen door tijdelijk een lege lijst te geven.
 - [Teksten voor fouten, succes, lege staat en aria-labels staan niet in het ontwerp] → Voorgesteld in de specs; makkelijk aan te passen.

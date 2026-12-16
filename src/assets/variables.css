@@ -1,0 +1,105 @@
+/* Design tokens Boekenhoek. Componenten gebruiken enkel deze variabelen. */
+:root {
+  color-scheme: light;
+
+  /* Basiskleuren (design/desktop.png) */
+  --color-background: #FBF7F0;
+  --color-section: #F3EDE1;
+  --color-card: #FFFFFF;
+  --color-text: #1B2340;
+  --color-primary: #1F6F6B;
+  --color-accent: #E8A33D;
+  --color-light-teal: #E3EFEE;
+
+  /* Afgeleide kleuren */
+  --color-text-muted: #545B70;
+  --color-border: #E4DCCD;
+  --color-on-primary: #FFFFFF;
+  --color-on-accent: #1B2340;
+  --color-primary-hover: #185A57;
+  --color-eyebrow: #A8651A;
+  --color-dark-blue: #1B2340;
+  --color-on-dark-blue: #FFFFFF;
+  --color-on-dark-blue-muted: #C4C8D6;
+  --color-star-empty: #C9C2B4;
+  --color-error: #B3261E;
+  --color-success: #1F6F6B;
+  --color-focus: #1F6F6B;
+
+  /* Typografie */
+  --font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: clamp(1.625rem, 1.2rem + 1.8vw, 2.25rem);
+  --font-size-3xl: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+  --line-height-tight: 1.15;
+  --line-height-base: 1.6;
+  --letter-spacing-eyebrow: 0.12em;
+  --letter-spacing-tight: -0.02em;
+  --measure: 36rem;
+
+  /* Ruimte */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Vormen */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --focus-width: 3px;
+  --shadow-card: 0 1px 2px rgb(27 35 64 / 0.06);
+
+  /* Lay-out */
+  --container-padding: clamp(1rem, 4vw, 2rem);
+  --container-max: calc(1200px + 2 * var(--container-padding));
+  --header-height: 5rem;
+  --icon-size-sm: 1rem;
+  --icon-size-md: 1.25rem;
+  --avatar-size: 2.25rem;
+  --icon-circle-size: 3rem;
+  --control-size: 2.5rem;
+  --textarea-min-height: 7rem;
+  --color-overlay-light: rgb(255 255 255 / 0.12);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-background: #121729;
+  --color-section: #1A2038;
+  --color-card: #222A45;
+  --color-text: #F3EDE1;
+  --color-primary: #4FB3AD;
+  --color-accent: #F0B457;
+  --color-light-teal: #1E3A3F;
+
+  --color-text-muted: #B9BCC9;
+  --color-border: #353E5E;
+  --color-on-primary: #121729;
+  --color-on-accent: #121729;
+  --color-primary-hover: #6CC4BF;
+  --color-eyebrow: #F0B457;
+  --color-dark-blue: #0B0F1D;
+  --color-on-dark-blue: #F3EDE1;
+  --color-on-dark-blue-muted: #B9BCC9;
+  --color-star-empty: #4A5272;
+  --color-error: #FF8A80;
+  --color-success: #4FB3AD;
+  --color-focus: #F0B457;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+}

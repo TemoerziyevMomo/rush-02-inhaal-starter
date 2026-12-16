@@ -10,7 +10,7 @@ De leesclub Boekenhoek wil dat leden reviews van boeken kunnen lezen en delen op
 - Sluitbare aankondigingsbanner bovenaan.
 - Header met logo, ankerlinks (Reviews, Maandboek, Leesavond), knop "Word lid", dark mode toggle en een hamburgermenu op smalle schermen.
 - Hero met vaste teksten uit het ontwerp, twee knoppen en drie cijfers die uit de data berekend worden (aantal reviews, aantal genres, gemiddelde score met 1 decimaal en komma).
-- Drie infokaarten (Maandboek, Leesavond, Boekenruil) met Lucide-iconen uit `@lucide/vue`.
+- Drie infokaarten (Maandboek, Leesavond, Boekenruil) met Lucide-iconen uit `lucide-vue-next`.
 - Reviews-sectie met berekende intro, een gevalideerd formulier "Schrijf een review" en een reviewlijst met genrefilter, sortering, paginering per 6, teller en lege staat.
 - Footer met naam, adres en copyright.
 - Design tokens (licht en donker) in `src/assets/variables.css`; dark mode volgt het systeem, met toggle die de keuze onthoudt in `localStorage`.
@@ -36,5 +36,5 @@ De leesclub Boekenhoek wil dat leden reviews van boeken kunnen lezen en delen op
 
 - Code: `src/App.vue`, `src/main.js`, nieuwe componenten in `src/components/`, nieuw `src/assets/variables.css`. `index.html` krijgt mogelijk een klein inline script om een flits van het verkeerde thema te vermijden.
 - Data: `src/assets/reviews.json` wordt alleen gelezen; de app werkt op een kopie. Nieuwe reviews leven enkel in het geheugen (weg na herladen).
-- Dependencies: geen nieuwe; `@lucide/vue` en DM Sans (Google Fonts in `index.html`) zijn al aanwezig.
+- Dependencies: `@lucide/vue` wordt vervangen door `lucide-vue-next` (rubric van de opdracht); verder geen nieuwe. DM Sans (Google Fonts in `index.html`) is al aanwezig.
 - Opslag: `localStorage` alleen voor de themakeuze.

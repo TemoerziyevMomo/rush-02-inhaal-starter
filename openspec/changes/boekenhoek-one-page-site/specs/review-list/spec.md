@@ -77,22 +77,22 @@ De lijst MUST maximaal 6 kaarten tegelijk tonen. Zolang er meer resultaten zijn 
 - **THEN** zijn opnieuw hoogstens 6 kaarten zichtbaar
 
 ### Requirement: Teller van zichtbare reviews
-Boven de kaarten MUST een teller "X van Y reviews" staan, met X het aantal zichtbare kaarten en Y het aantal reviews dat aan het filter voldoet. De Engelse tekst in het ontwerp ("Showing 12 of 12 reviews") wordt vervangen door deze Nederlandse tekst. Wijzigingen MUST aan schermlezers aangekondigd worden (`aria-live="polite"`).
+Boven de kaarten MUST een teller "Showing X of Y reviews" staan, met X het aantal zichtbare kaarten en Y het aantal reviews dat aan het filter voldoet. De tekst komt precies uit het ontwerp ("Showing 12 of 12 reviews") en blijft Engels, als enige uitzondering op de Nederlandse sitetaal. Wijzigingen MUST aan schermlezers aangekondigd worden (`aria-live="polite"`).
 
 #### Scenario: Teller bij laden
 - **WHEN** de pagina laadt met 12 reviews
-- **THEN** staat er "6 van 12 reviews"
+- **THEN** staat er "Showing 6 of 12 reviews"
 
 #### Scenario: Teller met filter
 - **WHEN** de bezoeker "Romance" kiest
-- **THEN** staat er "2 van 2 reviews"
+- **THEN** staat er "Showing 2 of 2 reviews"
 
 ### Requirement: Lege staat
 Als er geen reviews aan het actieve filter voldoen, MUST de lijst in plaats van kaarten de melding "Er zijn nog geen reviews in dit genre." tonen, en geen knop "Meer reviews laden".
 
 #### Scenario: Geen resultaten
 - **WHEN** er geen enkele review is die aan het actieve filter voldoet
-- **THEN** toont de lijst "Er zijn nog geen reviews in dit genre.", de teller "0 van 0 reviews" en geen laadknop
+- **THEN** toont de lijst "Er zijn nog geen reviews in dit genre.", de teller "Showing 0 of 0 reviews" en geen laadknop
 
 ### Requirement: Grid van kaarten
 De kaarten MUST op desktop in twee kolommen staan en onder het tablet-breakpoint in één kolom.
