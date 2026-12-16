@@ -7,11 +7,15 @@ Verwelkomt de bezoeker met de kernboodschap van de leesclub, leidt naar de belan
 ## ADDED Requirements
 
 ### Requirement: Hero-teksten
-De hero MUST letterlijk tonen: bovenschrift "Leesclub voor elke lezer" (weergegeven in hoofdletters), titel (`h1`) "Lees mee. Laat je mening achter." en de tekst "Ontdek wat andere leden lezen, geef je eigen score en vertel waarom een boek de moeite waard is. Geen account nodig." Rechts (desktop) of eronder (mobiel) staat de illustratie `boeken.svg` als decoratieve afbeelding (lege `alt`).
+De hero MUST letterlijk tonen: bovenschrift "Leesclub voor elke lezer" (weergegeven in hoofdletters), titel (`h1`) "Lees mee. Laat je mening achter." en de tekst "Ontdek wat andere leden lezen, geef je eigen score en vertel waarom een boek de moeite waard is. Geen account nodig." Rechts (desktop) of eronder (mobiel) staat de illustratie van boeken op een plank, als inline SVG (dezelfde vormen als `boeken.svg`) met `role="img"` en `aria-label="Illustratie van boeken op een plank"` en afgeronde hoeken. Lucht, zon en plank volgen het thema via CSS-variabelen; in dark mode wordt de lucht donkerblauw, de zon een maan en de plank donkerder. De boeken houden in beide thema's hun kleuren.
 
 #### Scenario: Hero bij laden
 - **WHEN** de pagina laadt
 - **THEN** toont de hero het bovenschrift, de titel, de introtekst en de illustratie
+
+#### Scenario: Illustratie in dark mode
+- **WHEN** dark mode actief is
+- **THEN** toont de illustratie een donkerblauwe lucht, een lichte maan in plaats van de oranje zon en een donkere plank, terwijl de boeken dezelfde kleuren houden
 
 ### Requirement: Hero-knoppen
 De hero MUST twee knoppen tonen: primair "Schrijf een review" die naar het formulier `#review-form` leidt, en secundair (omlijnd) "Bekijk het maandboek" die naar de infosectie `#info` leidt.

@@ -7,7 +7,7 @@
 - Functies als function expression: const handleSubmit = function () { ... }
 - Composables in src/composables, naam begint met use (bv. useTheme voor dark mode).
 - Geen document.querySelector, gebruik template refs.
-- Icons: @lucide/vue (niet lucide-vue).
+- Icons: lucide-vue-next (niet @lucide/vue of lucide-vue).
 - Styling: scoped styles per component met BEM-klassen. Enkel CSS-variabelen uit src/assets/variables.css. Kleuren uit design/desktop.png.
 - Data: src/assets/reviews.json. Wijzig de originele array nooit, werk op een kopie.
 - Cijfers (aantal reviews, genres, gemiddelde score) altijd berekenen met computed, nooit hardcoden.

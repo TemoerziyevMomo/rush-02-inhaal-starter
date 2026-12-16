@@ -14,7 +14,7 @@ De pagina MUST van boven naar onder bestaan uit: banner, header, hero, infosecti
 - **THEN** scrollt de pagina naar de reviews-sectie en wordt die niet verborgen achter de header
 
 ### Requirement: Taal en semantiek
-De site MUST volledig in het Nederlands zijn (`lang="nl"`) en semantische landmarks gebruiken: `header`, `nav`, `main` en `footer`, met één `h1` (de hero-titel) en een logische koppenstructuur.
+De site MUST in het Nederlands zijn (`lang="nl"`), met als enige uitzondering de teller "Showing X of Y reviews" uit het ontwerp (zie review-list), en semantische landmarks gebruiken: `header`, `nav`, `main` en `footer`, met één `h1` (de hero-titel) en een logische koppenstructuur.
 
 #### Scenario: Koppenstructuur
 - **WHEN** de pagina met een screenreader wordt doorlopen

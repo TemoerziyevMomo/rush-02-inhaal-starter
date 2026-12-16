@@ -41,3 +41,9 @@ De code (zonder `node_modules`) met de `openspec/`-map, en je Figma-bestand, als
 Lees alles kritisch: ook wat in de starter staat.
 
 ## Figma
+
+https://www.figma.com/design/pkpP5GwqCouoeFlUqv2zzS/Rushopdracht-2--Boekenhoek
+
+## Opmerking over het design
+
+Het design toont 4,1 als gemiddelde score, maar de site berekent het gemiddelde uit reviews.json (47 / 12 = 3,9). Daarom toont de site 3,9. Ook de datums en de volgorde van de reviewkaarten in het design komen niet overeen met de data; de site volgt de data.

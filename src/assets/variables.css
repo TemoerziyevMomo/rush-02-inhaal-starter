@@ -1,0 +1,195 @@
+/* Design tokens Boekenhoek (Figma). Componenten gebruiken enkel deze variabelen.
+   Mobile-first: :root bevat de mobiele waarden, de media query vanaf 48rem de desktopwaarden. */
+:root {
+  color-scheme: light;
+  --color-scheme: light; /* voor form controls die het thema expliciet moeten volgen */
+
+  /* Basiskleuren */
+  --color-background: #FBF7F0;
+  --color-section: #F3EDE1;
+  --color-card: #FFFFFF;
+  --color-text: #1B2340;
+  --color-primary: #1F6F6B;
+  --color-accent: #E8A33D;
+  --color-light-teal: #E3EFEE;
+
+  /* Afgeleide kleuren */
+  --color-text-muted: #5D6275;
+  --color-placeholder: #8A8FA3;
+  --color-border: #E5DED1;
+  --color-on-primary: #FFFFFF;
+  --color-on-accent: #1B2340;
+  --color-primary-hover: #185A57;
+  --color-eyebrow: #9A5B14;
+  --color-dark-blue: #1B2340;
+  --color-on-dark-blue: #FFFFFF;
+  --color-on-dark-blue-muted: #B9BED0;
+  --color-star-empty: #D9D2C3;
+  --color-error: #B3261E;
+  --color-error-bg: #FDECEA;
+  --color-success: #1F6F6B;
+  --color-focus: #1F6F6B;
+
+  /* Illustratie: lucht, zon/maan en plank wisselen mee met het thema */
+  --color-illustration-sky: #E3EFEE;
+  --color-illustration-sun: #E8A33D;
+  --color-illustration-shelf: #C9B79C;
+  /* Boeken: zelfde kleuren in beide thema's */
+  --color-illustration-book-teal: #1F6F6B;
+  --color-illustration-book-navy: #1B2340;
+  --color-illustration-book-amber: #E8A33D;
+  --color-illustration-book-red: #B4533F;
+  --color-illustration-book-stripe: #FFFFFF;
+
+  /* Typografie: gewichten */
+  --font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Typografie: schaal */
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-md: 1rem; /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.375rem; /* 22px */
+
+  /* Typografie: rollen (mobiel) */
+  --font-size-h1: 2.5rem; /* 40px */
+  --font-size-h2: 1.875rem; /* 30px */
+  --font-size-lead: 1.0625rem; /* 17px */
+  --font-size-stat: 2rem; /* 32px */
+  --font-size-eyebrow: 0.8125rem; /* 13px */
+  --font-size-nav: 1rem; /* 16px */
+  --font-size-button: 1rem; /* 16px */
+  --font-size-info-title: 1.375rem; /* 22px */
+  --font-size-info-text: 1rem; /* 16px */
+  --font-size-card-title: 1.0625rem; /* 17px */
+  --font-size-card-text: 0.9375rem; /* 15px */
+  --font-size-label: 0.875rem; /* 14px */
+  --font-size-input: 1rem; /* 16px mobiel (voorkomt zoom op iOS) */
+  --font-size-error: 0.8125rem; /* 13px */
+  --font-size-genre: 0.75rem; /* 12px */
+  --font-size-form-title: 1.5rem; /* 24px */
+
+  /* Bestaande namen, gekoppeld aan de rollen */
+  --font-size-3xl: var(--font-size-h1);
+  --font-size-2xl: var(--font-size-h2);
+
+  --line-height-h1: 1.05;
+  --line-height-tight: 1.15; /* H2 */
+  --line-height-base: 1.5;
+  --line-height-info-text: 1.5rem; /* 24px */
+  --letter-spacing-tight: -0.02em; /* H1 */
+  --letter-spacing-h2: -0.01em;
+  --letter-spacing-eyebrow: 0.12em;
+  --measure: 36rem;
+
+  /* Ruimte */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+
+  /* Vormen */
+  --radius-sm: 0.625rem; /* 10px: velden, sorteren, scoreknoppen */
+  --radius-md: 0.75rem;
+  --radius-card: 1.125rem; /* 18px: reviewkaart */
+  --radius-lg: 1.25rem; /* 20px: infokaart */
+  --radius-form: 1.375rem; /* 22px: formulier */
+  --radius-illustration: 1.75rem; /* 28px: hero-illustratie */
+  --radius-pill: 999px; /* knoppen, chips */
+  --border-width: 1px;
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --shadow-card: 0 1px 2px rgb(27 35 64 / 0.06);
+
+  /* Lay-out */
+  --page-min-width: 20rem;
+  --container-padding: clamp(1rem, 4vw, 2rem);
+  --container-max: calc(75rem + 2 * var(--container-padding));
+  --header-height: 5rem;
+  --banner-height: 2.75rem; /* 44px */
+  --banner-close-size: 2.25rem;
+  --icon-size-xs: 0.875rem; /* 14px: sterren */
+  --icon-size-sm: 1rem;
+  --icon-size-md: 1.25rem;
+  --avatar-size: 2.5rem; /* 40px */
+  --icon-circle-size: 3rem; /* 48px */
+  --control-size: 2.5rem;
+  --theme-toggle-size: 2.75rem; /* 44px */
+  --input-height: 3rem; /* 48px: invoervelden en select */
+  --textarea-height: 7.5rem; /* 120px */
+  --button-height-lg: 3.375rem; /* 54px: "Plaats review" */
+  --color-overlay-light: rgb(255 255 255 / 0.12);
+
+  /* Componentmaten (mobiel) */
+  --info-card-padding: 1.25rem; /* 20px */
+  --info-card-gap: 1rem; /* 16px */
+  --review-card-padding-block: 1.375rem; /* 22px */
+  --review-card-padding-inline: 1.5rem; /* 24px */
+  --review-card-gap: 0.75rem; /* 12px */
+  --star-size: var(--icon-size-xs);
+  --star-gap: 0.25rem; /* 4px */
+  --form-width: 25rem; /* 400px op desktop */
+  --form-padding: 1.75rem; /* 28px */
+  --form-field-gap: 1.25rem; /* 20px tussen de velden */
+  --radio-size: 1.75rem; /* 28px mobiel, 22px desktop */
+  --radio-label-gap: 0.375rem; /* 6px tussen bolletje en cijfer */
+  --radio-option-gap: 1.125rem; /* 18px tussen de opties */
+  --review-grid-column-gap: 1.25rem; /* 20px */
+  --review-grid-row-gap: 1.5rem; /* 24px */
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --font-size-h1: 4rem; /* 64px */
+    --font-size-h2: 2.5rem; /* 40px */
+    --font-size-lead: 1.25rem; /* 20px */
+    --font-size-stat: 2.5rem; /* 40px */
+    --font-size-input: 0.9375rem; /* 15px */
+
+    --info-card-padding: 1.75rem; /* 28px */
+    --radio-size: 1.375rem; /* 22px */
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-scheme: dark;
+
+  --color-background: #121729;
+  --color-section: #1A2038;
+  --color-card: #222A45;
+  --color-text: #F3EDE1;
+  --color-primary: #4FB3AD;
+  --color-accent: #F0B457;
+  --color-light-teal: #1E3A3F;
+
+  --color-text-muted: #B9BCC9;
+  --color-placeholder: #7E849B;
+  --color-border: #353E5E;
+  --color-on-primary: #121729;
+  --color-on-accent: #121729;
+  --color-primary-hover: #6CC4BF;
+  --color-eyebrow: #F0B457;
+  --color-dark-blue: #0B0F1D;
+  --color-on-dark-blue: #F3EDE1;
+  --color-on-dark-blue-muted: #B9BCC9;
+  --color-star-empty: #4A5272;
+  --color-error: #FF8A80;
+  --color-error-bg: #3A1714;
+  --color-success: #4FB3AD;
+  --color-focus: #F0B457;
+
+  --color-illustration-sky: #22304F;
+  --color-illustration-sun: #EDE6D3; /* maan */
+  --color-illustration-shelf: #5E5444;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+}

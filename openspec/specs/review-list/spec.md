@@ -1,10 +1,10 @@
-# Spec Delta
+# review-list Specification
 
 ## Purpose
 
 Toont de reviews van leden als kaarten die de bezoeker kan filteren op genre, sorteren en stapsgewijs laden, met altijd uit de data berekende aantallen.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Intro van de reviews-sectie
 De reviews-sectie (`#reviews`) MUST letterlijk het bovenschrift "Reviews" (in hoofdletters weergegeven), de titel (`h2`) "Laat een review achter voor de volgende lezer" en de zin "X reviews van leden uit onze leesclub." tonen, waarbij X het berekende totaal aantal reviews is.
@@ -51,7 +51,11 @@ Boven de lijst MUST een groep filterknoppen staan: "Alle" gevolgd door elk uniek
 - **THEN** toont de lijst enkel de 3 Sci-fi-reviews en is "Sci-fi" gemarkeerd als actief
 
 ### Requirement: Sorteren
-Rechtsboven de lijst MUST een select met label "Sorteren:" staan met de opties "Nieuwste" (standaard), "Oudste" en "Hoogste score". Bij gelijke datum gaat de laatst toegevoegde review voor; bij "Hoogste score" worden gelijke scores op nieuwste eerst gesorteerd.
+Rechtsboven de lijst MUST een select met label "Sorteren:" staan met de opties "Nieuwste" (standaard), "Oudste" en "Hoogste score". Bij gelijke datum gaat de laatst toegevoegde review voor; bij "Hoogste score" worden gelijke scores op nieuwste eerst gesorteerd. De uitklaplijst MUST in beide thema's leesbaar zijn: opties krijgen de kaartkleur als achtergrond en de tekstkleur als voorgrond, de gekozen optie de lichtteal kleur, en de lijst wordt getekend in het actieve thema van de site.
+
+#### Scenario: Sorteerlijst in dark mode
+- **WHEN** dark mode actief is en de bezoeker de sorteerselect opent
+- **THEN** staan de opties in lichte tekst op de donkere kaartkleur
 
 #### Scenario: Oudste eerst
 - **WHEN** de bezoeker "Oudste" kiest
@@ -77,26 +81,26 @@ De lijst MUST maximaal 6 kaarten tegelijk tonen. Zolang er meer resultaten zijn 
 - **THEN** zijn opnieuw hoogstens 6 kaarten zichtbaar
 
 ### Requirement: Teller van zichtbare reviews
-Boven de kaarten MUST een teller "X van Y reviews" staan, met X het aantal zichtbare kaarten en Y het aantal reviews dat aan het filter voldoet. De Engelse tekst in het ontwerp ("Showing 12 of 12 reviews") wordt vervangen door deze Nederlandse tekst. Wijzigingen MUST aan schermlezers aangekondigd worden (`aria-live="polite"`).
+Boven de kaarten MUST een teller "Showing X of Y reviews" staan, met X het aantal zichtbare kaarten en Y het aantal reviews dat aan het filter voldoet. De tekst komt precies uit het ontwerp ("Showing 12 of 12 reviews") en blijft Engels, als enige uitzondering op de Nederlandse sitetaal. Wijzigingen MUST aan schermlezers aangekondigd worden (`aria-live="polite"`).
 
 #### Scenario: Teller bij laden
 - **WHEN** de pagina laadt met 12 reviews
-- **THEN** staat er "6 van 12 reviews"
+- **THEN** staat er "Showing 6 of 12 reviews"
 
 #### Scenario: Teller met filter
 - **WHEN** de bezoeker "Romance" kiest
-- **THEN** staat er "2 van 2 reviews"
+- **THEN** staat er "Showing 2 of 2 reviews"
 
 ### Requirement: Lege staat
 Als er geen reviews aan het actieve filter voldoen, MUST de lijst in plaats van kaarten de melding "Er zijn nog geen reviews in dit genre." tonen, en geen knop "Meer reviews laden".
 
 #### Scenario: Geen resultaten
 - **WHEN** er geen enkele review is die aan het actieve filter voldoet
-- **THEN** toont de lijst "Er zijn nog geen reviews in dit genre.", de teller "0 van 0 reviews" en geen laadknop
+- **THEN** toont de lijst "Er zijn nog geen reviews in dit genre.", de teller "Showing 0 of 0 reviews" en geen laadknop
 
 ### Requirement: Grid van kaarten
 De kaarten MUST op desktop in twee kolommen staan en onder het tablet-breakpoint in één kolom.
 
 #### Scenario: Eén kolom op mobiel
 - **WHEN** de viewport 320px breed is
-- **THEN** staan de kaarten onder elkaar op volle breedte en passen filterknoppen en sorteerselect zonder horizontaal scrollen (filterknoppen lopen door op een volgende regel)
+- **THEN** staan de kaarten onder elkaar op volle breedte, staat de sorteerselect op een eigen rij over de volle breedte en staan de filterknoppen op één rij die zelf horizontaal scrollt, zonder dat de pagina horizontaal scrollt

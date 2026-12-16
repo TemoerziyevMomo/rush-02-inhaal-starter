@@ -1,13 +1,17 @@
-# Spec Delta
+# review-form Specification
 
 ## Purpose
 
 Laat bezoekers zonder account een review schrijven via een toegankelijk, gevalideerd formulier, en voegt een geldige review meteen bovenaan de reviewlijst toe.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Formuliervelden
 Het formulier (`#review-form`, titel `h3` "Schrijf een review") MUST de velden "Je naam" (tekstveld), "Boek" (select), "Beoordeling" (vijf radioknoppen 1 t/m 5 in een `fieldset` met `legend`) en "Je review" (textarea) hebben, elk met zichtbaar gekoppeld label, en een knop "Plaats review". Labels en placeholders komen letterlijk uit het ontwerp.
+
+De beoordeling MUST getoond worden als vijf ronde bolletjes met het cijfer ernaast, op één rij. Onder elk bolletje zit een echte radio-input (visueel verborgen), zodat toetsenbord en screenreader de radiogroep gewoon kunnen gebruiken; de focusrand staat op het bolletje. Het gekozen bolletje is gevuld in de primaire kleur.
+
+De uitklaplijst van de select "Boek" MUST in beide thema's leesbaar zijn: opties krijgen de kaartkleur als achtergrond en de tekstkleur als voorgrond, en de lijst wordt getekend in het actieve thema van de site.
 
 #### Scenario: Labels en placeholders
 - **WHEN** het formulier getoond wordt
@@ -20,6 +24,14 @@ Het formulier (`#review-form`, titel `h3` "Schrijf een review") MUST de velden "
 #### Scenario: Geen standaardbeoordeling
 - **WHEN** het formulier voor het eerst getoond wordt
 - **THEN** is geen enkele beoordeling geselecteerd
+
+#### Scenario: Beoordeling kiezen
+- **WHEN** de bezoeker op het bolletje of het cijfer 4 klikt, of met de pijltjestoetsen naar 4 gaat
+- **THEN** is het bolletje van 4 gevuld in de primaire kleur en is de radio met waarde 4 geselecteerd
+
+#### Scenario: Boekenlijst in dark mode
+- **WHEN** dark mode actief is en de bezoeker de select "Boek" opent
+- **THEN** staan de opties in lichte tekst op de donkere kaartkleur
 
 ### Requirement: Tekenteller review
 Onder de textarea MUST een teller het aantal ingevoerde tekens tonen als "N / 200". Er kunnen niet meer dan 200 tekens ingevoerd worden.
@@ -39,7 +51,7 @@ Onder de textarea MUST een teller het aantal ingevoerde tekens tonen als "N / 20
 ### Requirement: Validatieregels
 Het formulier MUST deze regels afdwingen (naam en review na trimmen van spaties):
 - naam: verplicht, 2–50 tekens. Fout: "Vul je naam in." (leeg) of "Je naam moet tussen 2 en 50 tekens lang zijn."
-- boek: verplicht. Fout: "Kies een boek."
+- boek: verplicht en MUST voorkomen in de lijst boeken uit de data. Fout: "Kies een boek."
 - beoordeling: verplicht, 1–5. Fout: "Kies een beoordeling van 1 tot 5."
 - review: verplicht, 10–200 tekens. Fout: "Schrijf een review van minstens 10 tekens." of "Je review mag maximaal 200 tekens lang zijn."
 
@@ -50,6 +62,10 @@ Het formulier MUST deze regels afdwingen (naam en review na trimmen van spaties)
 #### Scenario: Alleen spaties
 - **WHEN** de bezoeker enkel spaties als naam invult en het veld verlaat
 - **THEN** verschijnt "Vul je naam in."
+
+#### Scenario: Boek staat niet in de lijst
+- **WHEN** het boek niet in de lijst staat
+- **THEN** verschijnt "Kies een boek."
 
 #### Scenario: Review te kort
 - **WHEN** de review "Goed boek" (9 tekens) bevat en het veld wordt verlaten
@@ -79,7 +95,7 @@ Bij verzenden MUST het formulier alle velden valideren, bij elke fout de melding
 
 #### Scenario: Alleen beoordeling ontbreekt
 - **WHEN** naam, boek en review geldig zijn maar geen beoordeling gekozen is en de bezoeker verzendt
-- **THEN** toont alleen "Beoordeling" een fout en krijgt de eerste radioknop de focus
+- **THEN** toont alleen "Beoordeling" een fout, krijgen de bolletjes een rand in de foutkleur en krijgt de eerste radioknop de focus
 
 ### Requirement: Review toevoegen en succesmelding
 Bij een geldig formulier MUST de review bovenaan de reviewlijst verschijnen met de ingevulde naam, boek, beoordeling en tekst, de datum van vandaag en het genre van het gekozen boek uit de data. Daarna MUST het formulier leeg gemaakt worden en een succesmelding "Bedankt! Je review is geplaatst." verschijnen die aan schermlezers aangekondigd wordt (`role="status"`). De originele data wordt niet gewijzigd en de review is weg na herladen.
