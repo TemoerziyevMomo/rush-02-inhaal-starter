@@ -1,0 +1,110 @@
+[
+  {
+    "id": 1,
+    "author": "Lotte",
+    "book": "De Naam van de Wind",
+    "genre": "Fantasy",
+    "rating": 5,
+    "review": "Prachtig geschreven en een wereld waar je in wil blijven. De eerste honderd bladzijden zijn traag maar het loont.",
+    "date": "2026-11-02"
+  },
+  {
+    "id": 2,
+    "author": "Yassin",
+    "book": "Project Hail Mary",
+    "genre": "Sci-fi",
+    "rating": 5,
+    "review": "Ik las dit in twee dagen uit. Grappig, spannend en verrassend wetenschappelijk.",
+    "date": "2026-11-04"
+  },
+  {
+    "id": 3,
+    "author": "Emma",
+    "book": "Het Meisje in de Trein",
+    "genre": "Thriller",
+    "rating": 3,
+    "review": "Vlot te lezen maar het einde zag ik al van ver aankomen.",
+    "date": "2026-11-05"
+  },
+  {
+    "id": 4,
+    "author": "Noor",
+    "book": "Pride and Prejudice",
+    "genre": "Romance",
+    "rating": 4,
+    "review": "Klassieker die nog steeds werkt. De dialogen zijn scherp en de personages blijven hangen.",
+    "date": "2026-11-08"
+  },
+  {
+    "id": 5,
+    "author": "Jonas",
+    "book": "Atomic Habits",
+    "genre": "Non-fictie",
+    "rating": 4,
+    "review": "Duidelijke tips die je meteen kan toepassen. Soms wat herhalend.",
+    "date": "2026-11-09"
+  },
+  {
+    "id": 6,
+    "author": "Amira",
+    "book": "Dune",
+    "genre": "Sci-fi",
+    "rating": 4,
+    "review": "Zwaar om in te komen maar de wereldopbouw is ongezien. Zeker doorzetten.",
+    "date": "2026-11-12"
+  },
+  {
+    "id": 7,
+    "author": "Seppe",
+    "book": "De Hobbit",
+    "genre": "Fantasy",
+    "rating": 5,
+    "review": "Perfect om mee te beginnen als je van fantasy houdt. Warm en avontuurlijk.",
+    "date": "2026-11-14"
+  },
+  {
+    "id": 8,
+    "author": "Marie",
+    "book": "Gone Girl",
+    "genre": "Thriller",
+    "rating": 4,
+    "review": "Meesterlijk spel met de lezer. Ik wist niet meer wie ik moest geloven.",
+    "date": "2026-11-17"
+  },
+  {
+    "id": 9,
+    "author": "Tim",
+    "book": "Sapiens",
+    "genre": "Non-fictie",
+    "rating": 3,
+    "review": "Interessante ideeen maar soms te stellig voor wat het bewijst.",
+    "date": "2026-11-19"
+  },
+  {
+    "id": 10,
+    "author": "Fien",
+    "book": "Me Before You",
+    "genre": "Romance",
+    "rating": 2,
+    "review": "Te voorspelbaar en te veel drama naar mijn smaak. Wel vlot geschreven.",
+    "date": "2026-11-22"
+  },
+  {
+    "id": 11,
+    "author": "Bram",
+    "book": "Neuromancer",
+    "genre": "Sci-fi",
+    "rating": 3,
+    "review": "Belangrijk boek voor het genre, maar de stijl is behoorlijk verwarrend.",
+    "date": "2026-11-25"
+  },
+  {
+    "id": 12,
+    "author": "Lena",
+    "book": "Mistborn: The Final Empire",
+    "genre": "Fantasy",
+    "rating": 5,
+    "review": "Het magiesysteem is geniaal en de plotwendingen kwamen echt uit het niets.",
+    "date": "2026-11-28"
+  }
+]
